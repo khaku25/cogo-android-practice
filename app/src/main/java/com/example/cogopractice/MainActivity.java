@@ -1,61 +1,44 @@
 package com.example.cogopractice;
-
 import android.app.Activity;
-import android.graphics.Color;
 import android.os.Bundle;
-import android.view.Gravity;
 import android.view.View;
-import android.widget.TableLayout;
-import android.widget.TableRow;
-import android.widget.TextView;
-import java.util.Random;
-
+import android.os.Handler;
+import android.os.Looper;
+import android.widget.FrameLayout;
 public class MainActivity extends Activity {
-    private TableLayout board;
-    private TextView status;
-    private NumberOrder order;
-
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
+    Handler handle = new Handler(Looper.getMainLooper()); // ② 상태 및 UI Handler
+    FrameLayout field;
+    View ball;
+    float x, y, dx = 3f, dy = 7f;
+    boolean moving;
+    @Override protected void onCreate(Bundle saved) {
+        super.onCreate(saved);
         setContentView(R.layout.activity_main);
-        board = findViewById(R.id.tlBoard);
-        status = findViewById(R.id.tvStatus);
-        findViewById(R.id.btnReset).setOnClickListener(v -> newBoard());
-        newBoard();
+        field = findViewById(R.id.field);
+        ball = findViewById(R.id.ball);
     }
-
-    private void newBoard() {
-        order = new NumberOrder(new Random());
-        board.removeAllViews();
-        int size = Math.round(54 * getResources().getDisplayMetrics().density);
-        for (int i = 0; i < 3; i++) {
-            TableRow row = new TableRow(this);
-            row.setGravity(Gravity.CENTER_HORIZONTAL);
-            for (int j = 0; j < 4; j++) {
-                int number = order.at(4 * i + j); // 칸 번호와 표시값은 별개
-                TextView cell = new TextView(this);
-                cell.setGravity(Gravity.CENTER);
-                cell.setBackgroundColor(Color.BLACK);
-                cell.setTextColor(Color.WHITE);
-                cell.setTextSize(22);
-                cell.setText(String.valueOf(number)); // setText(int)는 문자열 리소스 ID
-                cell.setOnClickListener(v -> {
-                    if (order.accept(number)) {
-                        v.setVisibility(View.INVISIBLE); // 칸 자리 유지
-                        showStatus();
-                    }
-                });
-                TableRow.LayoutParams params = new TableRow.LayoutParams(size, size);
-                params.setMargins(2, 2, 2, 2);
-                row.addView(cell, params);
-            }
-            board.addView(row);
+    public void startBall(View view) {
+        if (!moving) { moving = true; handle.post(step); }
+    }
+    public void speedUp(View view) {
+        dx = Math.copySign(Math.min(Math.abs(dx) + 2, 18), dx);
+        dy = Math.copySign(Math.min(Math.abs(dy) + 2, 18), dy);
+    }
+    final Runnable step = new Runnable() {
+        @Override public void run() {
+            if (!moving) return;
+            float maxX = Math.max(0, field.getWidth() - ball.getWidth());
+            float maxY = Math.max(0, field.getHeight() - ball.getHeight());
+            x += dx; y += dy;
+            if (x < 0 || x > maxX) { dx = -dx; x = Math.max(0, Math.min(maxX, x)); }
+            if (y < 0 || y > maxY) { dy = -dy; y = Math.max(0, Math.min(maxY, y)); }
+            ball.setX(x); ball.setY(y);
+            handle.postDelayed(this, 16); // 메인 스레드에서 일정 간격으로 다음 프레임
         }
-        showStatus();
-    }
-
-    private void showStatus() {
-        status.setText(order.done() ? "완료" : "다음 숫자: " + order.next());
+    };
+    @Override protected void onStop() {
+        moving = false;
+        handle.removeCallbacks(step);
+        super.onStop();
     }
 }
