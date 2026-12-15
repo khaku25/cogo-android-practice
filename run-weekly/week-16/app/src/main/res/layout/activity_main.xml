@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="12dp">
-<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="16주차 폴더 · 종합 연습 (강의 원본 아님)" android:textSize="20sp"/>
-<TextView android:id="@+id/coordinates" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="그림판을 눌러 좌표를 확인하세요."/>
-<Button android:id="@+id/reset" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="지우기"/>
-<FrameLayout android:id="@+id/surface" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:background="#101827"/>
-</LinearLayout>
