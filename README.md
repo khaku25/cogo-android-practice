@@ -18,4 +18,7 @@ Android Java·XML로 동적 숫자판을 연습하는 독립 예제입니다. �
 - `.cg/snippets.json`: Favorite Snippets 플러그인이 프로젝트를 열 때 읽는 설정입니다. `javacent`·`javarow`는 Java 메서드 안에서, `xmltable`은 XML에서 사용합니다.
 - `snippets.json`: 위 설정을 다른 프로젝트에 옮길 때 쓰는 복사용입니다. 다른 프로젝트에서는 기존 `.cg/snippets.json`에 필요한 항목만 합칩니다.
 
-Gradle 8.7 / AGP 8.5.2 / JDK 17 이상(Gradle 8.7 지원 범위) / compileSdk 34. 태블릿에서 첫 실행 후, 출근 전에 비행기 모드에서 빌드가 되는지 따로 확인하세요.
+Gradle 9.6.1 / AGP 9.3.1 / JDK 21 권장 / compileSdk 36 (targetSdk 34). CoGo의 Gradle 9.6.1 기본 도구 조합에 맞춥니다. 태블릿에서 첫 실행 후, 출근 전에 비행기 모드에서 빌드가 되는지 따로 확인하세요.
+
+### 이전 빌드의 classpath 오류
+CoGo의 로컬 Maven 저장소에 `error_prone_annotations-2.18.0.jar`가 없다는 오류가 나면, Git Pull 후 프로젝트를 다시 열고 동기화하세요. 이전 AGP 8.5.2 대신 CoGo 기본 AGP 9.3.1을 사용합니다. 그래도 다운로드가 필요한 경우에는 CoGo의 Preferences → Build & Run → Additional Gradle flags에서 `--offline`을 잠시 빼고 온라인 첫 빌드를 한 뒤, 오프라인에서 다시 확인하세요.

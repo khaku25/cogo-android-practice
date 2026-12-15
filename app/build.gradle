@@ -3,7 +3,7 @@ plugins {
 }
 android {
     namespace 'com.example.cogopractice'
-    compileSdk 34
+    compileSdk 36
     defaultConfig {
         applicationId 'com.example.cogopractice'
         minSdk 23
