@@ -19,6 +19,8 @@
 | 14 | [보드](week-14/01-memory-game-user/) → 중복 없는 숫자 → 값 따로 저장 → 클릭 판정 | 리스트 타입과 행을 추가하는 위치 | TextView를 두 리스트에 넣어도 복사되지 않음 |
 | 15 | [Intent](week-15/01-intent/) / [ScrollView](week-15/02-scroll-inflater/) / [ListView](week-15/03-listview/) | 화면 전환·스크롤·목록 연결을 구분 | 화면 전환 대상 Activity를 Manifest에 누락 |
 
+**15주차 자료 구분:** 표와 아래 Intent 문제는 이전 코드 문서의 보충 예제입니다. 별도로 확인한 15주차 강의에는 메모리게임이 포함됩니다. `i`(리스트 위치), `randomarray.get(i)`(숫자 값), `randi`(화면에서 선택한 열)는 각각 다릅니다. 표가 해당 영상 전체 범위를 뜻하지 않습니다.
+
 ## 빈칸 연습
 
 - **09 / ③**: `tv.setBackgroundColor(Color.argb(____, 255, 0, 0));` 완전 불투명한 빨강을 만든다.
