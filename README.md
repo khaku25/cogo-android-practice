@@ -31,3 +31,13 @@ Gradle 9.6.1 / AGP 9.3.1 / JDK 21 권장 / compileSdk 36 (targetSdk 34). CoGo의
 
 ### 이전 빌드의 classpath 오류
 CoGo의 로컬 Maven 저장소에 `error_prone_annotations-2.18.0.jar`가 없다는 오류가 나면, Git Pull 후 프로젝트를 다시 열고 동기화하세요. 이전 AGP 8.5.2 대신 CoGo 기본 AGP 9.3.1을 사용합니다. 그래도 다운로드가 필요한 경우에는 CoGo의 Preferences → Build & Run → Additional Gradle flags에서 `--offline`을 잠시 빼고 온라인 첫 빌드를 한 뒤, 오프라인에서 다시 확인하세요.
+
+## 60분 실기 모의시험: 독립 CoGo 프로젝트 3개
+
+공통 저장소를 Clone한 뒤 **아래 시험 폴더 하나를 별도 프로젝트로 열어** 빌드합니다. 저장소 최상위의 앱은 숫자판 연습입니다.
+
+- [공 튕기기](run-exams/ball-bounce/README.md) · [시험지 HTML](run-exams/ball-bounce/exam/index.html)
+- [메모리게임](run-exams/memory-game/README.md) · [시험지 HTML](run-exams/memory-game/exam/index.html)
+- [그림판](run-exams/drawing-board/README.md) · [시험지 HTML](run-exams/drawing-board/exam/index.html)
+
+각 시험 폴더에는 자체 `settings.gradle`, `build.gradle`, `app/`이 있으며 완성 XML과 Java 빈 골격이 있습니다. 세 파일 모두 정답은 포함하지 않습니다.
