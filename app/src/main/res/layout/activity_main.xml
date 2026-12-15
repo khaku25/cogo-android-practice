@@ -1,13 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent" android:layout_height="match_parent"
-    android:orientation="vertical" android:gravity="center" android:padding="12dp">
-    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:text="1 to 12" android:textSize="36sp" />
-    <TextView android:id="@+id/tvStatus" android:layout_width="wrap_content"
-        android:layout_height="wrap_content" android:layout_margin="8dp" android:textSize="19sp" />
-    <TableLayout android:id="@+id/tlBoard" android:layout_width="wrap_content"
-        android:layout_height="wrap_content" />
-    <Button android:id="@+id/btnReset" android:layout_width="wrap_content"
-        android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="새 판" />
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FFFFFF">
+
+    <Button
+        android:id="@+id/bt1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="공 시작"
+        android:onClick="btclick" />
+
+    <Button
+        android:id="@+id/bt2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="속도 증가"
+        android:onClick="btclick" />
+
+    <FrameLayout
+        android:id="@+id/fl1"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="#17212B">
+
+        <ImageView
+            android:id="@+id/iv1"
+            android:layout_width="100px"
+            android:layout_height="100px"
+            android:src="@drawable/ball" />
+    </FrameLayout>
 </LinearLayout>
