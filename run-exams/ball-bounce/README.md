@@ -1,8 +1,10 @@
 # 공 튕기기 · 속도와 재시작 · CoGo 60분 실기
 
-이 저장소는 **답안 작성용 독립 Android 프로젝트**입니다. CoGo에서 다음 URL을 `Clone Git Project`의 Remote URL에 넣고 저장소 최상위 폴더를 여세요.
+이 폴더는 **답안 작성용 독립 Android 프로젝트**입니다. CoGo에서 아래 공통 저장소 주소를 `Clone Git Project`의 Remote URL에 넣으세요.
 
-`https://github.com/khaku25/cogo-exam-ball-bounce.git`
+`https://github.com/khaku25/cogo-android-practice.git`
+
+Clone 후 **`run-exams/ball-bounce` 폴더를 별도의 프로젝트로 열어야 합니다.** 저장소 최상위는 기존 숫자판 앱이며 이 시험의 빌드 대상이 아닙니다.
 
 - [시험문제 HTML](exam/index.html): 내려받아 브라우저로 열면 60분 타이머와 색상 구분된 제공 코드를 볼 수 있습니다.
 - [완성된 XML](app/src/main/res/layout/activity_main.xml): 제공된 화면입니다.
