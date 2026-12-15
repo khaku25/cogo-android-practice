@@ -1,11 +1,15 @@
 # CoGo Android Practice
 
-Android Java·XML로 동적 숫자판을 연습하는 독립 예제입니다. 강의 원본이나 기존 앱은 포함하지 않습니다.
+Android Java·XML로 동적 숫자판을 연습하는 독립 예제입니다. 이 저장소의 `app/`은 독립 숫자판 연습 앱입니다. `study/`에는 9주차 이후 확인된 수업 Java·XML 예제가 주차별로 따로 들어 있습니다.
 
 ## CoGo에서 열기
 1. **Clone Git Project**에 `https://github.com/khaku25/cogo-android-practice.git` 입력.
 2. 다운로드한 프로젝트를 열고 **Build**. 첫 빌드에는 Gradle 및 Android SDK 구성요소 다운로드가 필요할 수 있습니다.
 3. 앱을 실행해 3행×4열 숫자판에서 1부터 12까지 누릅니다. 틀린 칸은 그대로, 맞힌 칸은 공간을 유지하며 사라집니다.
+
+## 9주차 이후 예제
+
+[주차·기능별 코드 찾아보기](study/README.md). `study/`는 참고용이므로 전체를 앱 소스에 한꺼번에 붙이지 않습니다. 16주차 원본은 확인되지 않았습니다.
 
 ## 파일 위치
 - `app/src/main/res/layout/activity_main.xml`: 화면 제목·상태·TableLayout·새 판 버튼.

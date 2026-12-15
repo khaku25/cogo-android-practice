@@ -4,9 +4,9 @@
       "language": "java",
       "scope": "local",
       "prefix": "javacent",
-      "description": "TextView 글자 가운데 정렬",
+      "description": "글자 가운데: TextView 만든 뒤",
       "body": [
-        "${1:cell}.setGravity(Gravity.CENTER);",
+        "${1:tv}.setGravity(Gravity.CENTER);",
         "$0"
       ]
     },
@@ -31,6 +31,74 @@
         "    android:id=\"@+id/${1:tlBoard}\"",
         "    android:layout_width=\"wrap_content\"",
         "    android:layout_height=\"wrap_content\" />",
+        "$0"
+      ]
+    },
+    {
+      "language": "java",
+      "scope": "local",
+      "prefix": "javatable",
+      "description": "행·열 반복: onCreate에서 TableLayout을 찾은 뒤",
+      "body": [
+        "for (int ${1:i} = 0; $1 < ${2:6}; $1++) {",
+        "    TableRow ${3:tr} = new TableRow(this);",
+        "    for (int ${4:j} = 0; $4 < ${5:5}; $4++) {",
+        "        $0",
+        "    }",
+        "    ${6:tlBoard}.addView($3);",
+        "}"
+      ]
+    },
+    {
+      "language": "java",
+      "scope": "local",
+      "prefix": "javasave",
+      "description": "표시값과 원래 값 분리: 숫자 칸을 만드는 곳",
+      "body": [
+        "${1:save}.add(\"\" + ${2:randi_num});",
+        "${3:st}.add(${4:tv2});",
+        "$0"
+      ]
+    },
+    {
+      "language": "java",
+      "scope": "local",
+      "prefix": "javaone",
+      "description": "한 번만 지연 실행: Handler가 선언된 상태에서 사용",
+      "body": [
+        "${1:handle}.postDelayed(new Runnable() {",
+        "    @Override",
+        "    public void run() {",
+        "        $0",
+        "    }",
+        "}, ${2:5000});"
+      ]
+    },
+    {
+      "language": "java",
+      "scope": "member",
+      "prefix": "javaclick",
+      "description": "onCreate 밖 / MainActivity 클래스 안",
+      "body": [
+        "class ${1:MyClick} implements View.OnClickListener {",
+        "    @Override",
+        "    public void onClick(View ${2:v}) {",
+        "        $0",
+        "    }",
+        "}"
+      ]
+    },
+    {
+      "language": "xml",
+      "scope": "global",
+      "prefix": "xmlboard",
+      "description": "LinearLayout 내부 빈 TableLayout",
+      "body": [
+        "<TableLayout",
+        "    android:id=\"@+id/${1:tlBoard}\"",
+        "    android:layout_width=\"${2:500px}\"",
+        "    android:layout_height=\"${3:600px}\"",
+        "    android:layout_gravity=\"center_horizontal\" />",
         "$0"
       ]
     }
