@@ -9,7 +9,11 @@ Android Java·XML로 동적 숫자판을 연습하는 독립 예제입니다. �
 
 ## 9주차 이후 예제
 
-[주차·기능별 코드 찾아보기](study/README.md). `study/`는 참고용이므로 전체를 앱 소스에 한꺼번에 붙이지 않습니다. 16주차 원본은 확인되지 않았습니다.
+**[기능별 복붙 코드 틀](study/code-blocks.html)** · **[주차별 빈칸·답안](study/WORKBOOK.md)** · [주차별 Java·XML 원본](study/README.md).
+
+HTML은 다운로드 후 브라우저에서 열면 복사 버튼을 쓸 수 있습니다. 이미 Clone했다면 새로 받을 필요 없이 Git → Pull 후 `study/`를 여세요.
+
+ `study/`는 참고용이므로 전체를 앱 소스에 한꺼번에 붙이지 않습니다. 16주차 원본은 확인되지 않았습니다.
 
 ## 파일 위치
 - `app/src/main/res/layout/activity_main.xml`: 화면 제목·상태·TableLayout·새 판 버튼.
