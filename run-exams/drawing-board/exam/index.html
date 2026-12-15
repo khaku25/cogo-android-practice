@@ -1,0 +1,81 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>그림판 · 선, 색, 지우개 | 60분 시험</title><style>
+:root{--bg:#f3f5fa;--ink:#16233a;--muted:#5c6d85;--line:#d1dbe8;--accent:#315bb9}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;line-height:1.6} main{max-width:1040px;margin:auto;padding:16px 16px 70px}
+header{background:linear-gradient(130deg,#142643,#3d3c83);color:white;padding:28px;border-radius:19px}h1{font-size:clamp(1.9rem,5vw,3.2rem);margin:.1em 0}.lead{font-size:1.05rem;color:#e8e9ff}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.meta span{border:1px solid #adb8e8;border-radius:99px;padding:4px 11px}.timer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;color:#1f3158;border-radius:12px;padding:9px 12px;width:max-content;max-width:100%}.timer output{font:750 1.45rem ui-monospace,monospace;min-width:90px}
+button{border:0;border-radius:8px;background:#365db7;color:white;font-weight:750;padding:9px 12px;cursor:pointer}button.secondary{background:#dce5f7;color:#213c70}button:focus-visible{outline:3px solid #f6bb59}
+.card{background:#fff;border:1px solid var(--line);border-radius:15px;margin:17px 0;padding:19px;box-shadow:0 4px 14px #2033510d}.label{font-size:.75rem;color:#315bb9;background:#e7efff;padding:4px 8px;border-radius:6px;font-weight:800}h2{font-size:1.34rem;margin:10px 0}p{margin:8px 0}.intro{border-left:4px solid #eda355;background:#fff7ea;padding:10px 13px;border-radius:6px}.source{color:var(--muted)} ol{padding-left:1.4em}li{margin:10px 0} .task{border-bottom:1px solid #e4e9f2;padding-bottom:9px}.pts{font-weight:800;color:var(--accent)}
+.file{margin:14px 0;border:1px solid #44526d;border-radius:12px;overflow:hidden;background:#1e2636}.file-head{background:#303d55;color:#fff;padding:9px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}.file-head small{display:block;color:#b8c6df}.file pre{padding:15px;margin:0;overflow:auto;color:#f8f8f2;font:13px/1.55 ui-monospace,"Droid Sans Mono",monospace;tab-size:4}.file .c,.file .c1{color:#9bbd9e}.file .k,.file .kd,.file .kt{color:#f09bd6}.file .nc,.file .nf{color:#79d8ff}.file .s,.file .s1,.file .s2{color:#f6cd73}.file .m,.file .mi,.file .mf{color:#bba6ff}.file .nt{color:#ff9aac}.file .na{color:#8bdaff}
+.box{background:#eaf6ef;border-left:4px solid #44a46b;padding:11px;border-radius:5px}.checks{display:grid;grid-template-columns:1fr 1fr;gap:2px 14px}.checks li{margin:3px 0} a{color:#224fb0}footer{text-align:center;color:#5a6c82;font-size:.83rem}
+@media(max-width:650px){main{padding:9px}header{padding:19px;border-radius:12px}.card{padding:15px}.checks{display:block}.file pre{font-size:11.5px}}
+@media print{@page{size:A4;margin:14mm}body{background:white}main{padding:0}header{background:#eef1ff;color:#16233a;border:1px solid #aaa;break-inside:avoid}.lead{color:#16233a}button,.timer,footer{display:none}.card{box-shadow:none;border:0;border-bottom:1px solid #aaa;break-inside:avoid;padding:0 0 5mm}.file{break-inside:avoid}.file pre{font-size:8pt;white-space:pre-wrap;overflow-wrap:anywhere}.page{break-before:page}}
+</style></head><body data-exam="drawing-board"><main>
+<header><div>ANDROID JAVA · 60분 실기 모의시험</div><h1>그림판 · 선, 색, 지우개</h1><p class="lead">검은 화면 위에 손가락 이동 경로를 선으로 그리고, 색·지우개·전체 지우기를 구현하세요.</p><div class="meta"><span>제한시간 60분</span><span>100점</span><span>XML 제공</span><span>Java 답안 직접 작성</span></div><div class="timer"><span>남은 시간</span><output id="remaining">60:00</output><span id="state">시작 전</span><button id="start" type="button">시험 시작</button><button id="reset" class="secondary" type="button">초기화</button></div></header>
+<section class="card"><span class="label">작성 위치</span><h2>CoGo의 MainActivity.java</h2><p>이 저장소를 CoGo로 Clone하고 <code>app/src/main/java/com/example/cogopaint/MainActivity.java</code>를 직접 수정하세요. 아래 XML은 이미 <code>app/</code>에 설치되어 있습니다. 필요하다면 XML과 Java 기본 골격을 복사할 수 있습니다.</p><p class="intro"><b>기본 Java는 정상적인 빈 골격입니다.</b> onCreate 본문에는 <code>super.onCreate(savedInstanceState);</code>와 <code>setContentView(R.layout.activity_main);</code>만 있습니다. 이 파일에 import, 필드, 리스너, 메서드, 내부 class를 직접 채우세요. 답안은 이 문제지에 없습니다.</p><p class="source">자료 범위: 강의 코드 5주차의 MotionEvent·Canvas·Paint·FrameLayout 그림판을 변형.</p></section>
+<section class="card"><span class="label">문제 · 총 100점</span><h2>요구 동작</h2><ol><li class="task"><b>터치 연결</b> <span class="pts">25점</span><br>onCreate에서 XML의 fl1을 찾고 View.OnTouchListener를 등록합니다. ACTION_DOWN(0)에서는 이전 좌표에 ev.getX()/getY()를 저장하고, ACTION_MOVE(2)마다 이전 위치부터 새 위치까지 선 한 조각을 추가합니다. ACTION_UP(1) 뒤에는 새 선을 만들지 않습니다. onTouch는 true를 반환합니다.</li><li class="task"><b>선 View 전체 class</b> <span class="pts">25점</span><br>MainActivity 안, onCreate 밖에 View를 상속하는 선 class를 선언합니다. Context와 시작/끝 X·Y, 색, 굵기를 받는 생성자에서 super(context)를 호출합니다. onDraw(Canvas cv)에서 Paint를 만들고 색·굵기·ROUND 끝 모양을 정한 뒤 cv.drawLine(...)으로 한 선분을 그립니다.</li><li class="task"><b>FrameLayout 배치</b> <span class="pts">15점</span><br>움직임마다 선 View를 새로 만들고 FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT)로 fl1에 추가합니다. 터치 좌표는 fl1 내부 기준입니다. 이전 좌표를 새 좌표로 바꿔 선이 끊기지 않게 합니다.</li><li class="task"><b>도구</b> <span class="pts">20점</span><br>XML의 네 버튼은 android:onClick=&quot;btclick&quot;으로 연결돼 있습니다. 빨강/파랑은 굵기 6px, 지우개는 배경과 같은 검정색·굵기 24px입니다. 버튼을 누를 때 tvMode에 현재 도구를 표시합니다. 처음 선택된 도구는 빨강입니다.</li><li class="task"><b>전체 지우기</b> <span class="pts">15점</span><br>전체 지우기는 fl1의 검정 배경과 같은 색의 LinearLayout을 화면 크기로 만들어 FrameLayout.LayoutParams로 fl1에 올립니다. 이후 새 선은 이 층 위에 쌓이므로 다시 그릴 수 있어야 합니다. 전체 지우기 뒤에도 선택된 도구는 유지됩니다.</li></ol></section>
+<section class="card"><span class="label">헷갈리기 쉬운 조건</span><h2>반드시 확인</h2><ul><li>Canvas는 XML의 FrameLayout에 직접 drawLine하는 대상이 아닙니다. 선 View의 onDraw 안에서 그립니다.</li><li>선 View와 지우기 층의 부모가 fl1이므로 두 자식의 배치 정보는 FrameLayout.LayoutParams입니다.</li><li>버튼은 XML onClick으로 연결되어 있습니다. public void btclick(View v)를 onCreate 밖에 작성하세요.</li></ul></section>
+<section class="card page"><span class="label">제공 파일 1</span><h2>완성된 activity_main.xml</h2><div class="file"><div class="file-head"><div><b>activity_main.xml</b><small>app/src/main/res/layout/activity_main.xml</small></div><button type="button" class="copy" data-file="activity_main-xml">코드 복사</button></div><pre id="activity_main-xml"><code><span class="cp">&lt;?xml version="1.0" encoding="utf-8"?&gt;</span>
+<span class="nt">&lt;LinearLayout</span><span class="w"> </span><span class="na">xmlns:android=</span><span class="s">"http://schemas.android.com/apk/res/android"</span>
+<span class="w">    </span><span class="na">android:layout_width=</span><span class="s">"match_parent"</span>
+<span class="w">    </span><span class="na">android:layout_height=</span><span class="s">"match_parent"</span>
+<span class="w">    </span><span class="na">android:orientation=</span><span class="s">"vertical"</span>
+<span class="w">    </span><span class="na">android:background=</span><span class="s">"#FFFFFF"</span><span class="nt">&gt;</span>
+
+<span class="w">    </span><span class="nt">&lt;TextView</span><span class="w"> </span><span class="na">android:id=</span><span class="s">"@+id/tvMode"</span>
+<span class="w">        </span><span class="na">android:layout_width=</span><span class="s">"match_parent"</span>
+<span class="w">        </span><span class="na">android:layout_height=</span><span class="s">"wrap_content"</span>
+<span class="w">        </span><span class="na">android:gravity=</span><span class="s">"center"</span>
+<span class="w">        </span><span class="na">android:text=</span><span class="s">"빨강 · 굵기 6px"</span>
+<span class="w">        </span><span class="na">android:textSize=</span><span class="s">"20sp"</span><span class="w"> </span><span class="nt">/&gt;</span>
+
+<span class="w">    </span><span class="nt">&lt;LinearLayout</span><span class="w"> </span><span class="na">android:layout_width=</span><span class="s">"match_parent"</span>
+<span class="w">        </span><span class="na">android:layout_height=</span><span class="s">"wrap_content"</span>
+<span class="w">        </span><span class="na">android:orientation=</span><span class="s">"horizontal"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;Button</span><span class="w"> </span><span class="na">android:id=</span><span class="s">"@+id/btRed"</span>
+<span class="w">            </span><span class="na">android:layout_width=</span><span class="s">"0dp"</span><span class="w"> </span><span class="na">android:layout_height=</span><span class="s">"wrap_content"</span>
+<span class="w">            </span><span class="na">android:layout_weight=</span><span class="s">"1"</span><span class="w"> </span><span class="na">android:text=</span><span class="s">"빨강"</span><span class="w"> </span><span class="na">android:onClick=</span><span class="s">"btclick"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;Button</span><span class="w"> </span><span class="na">android:id=</span><span class="s">"@+id/btBlue"</span>
+<span class="w">            </span><span class="na">android:layout_width=</span><span class="s">"0dp"</span><span class="w"> </span><span class="na">android:layout_height=</span><span class="s">"wrap_content"</span>
+<span class="w">            </span><span class="na">android:layout_weight=</span><span class="s">"1"</span><span class="w"> </span><span class="na">android:text=</span><span class="s">"파랑"</span><span class="w"> </span><span class="na">android:onClick=</span><span class="s">"btclick"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;Button</span><span class="w"> </span><span class="na">android:id=</span><span class="s">"@+id/btEraser"</span>
+<span class="w">            </span><span class="na">android:layout_width=</span><span class="s">"0dp"</span><span class="w"> </span><span class="na">android:layout_height=</span><span class="s">"wrap_content"</span>
+<span class="w">            </span><span class="na">android:layout_weight=</span><span class="s">"1"</span><span class="w"> </span><span class="na">android:text=</span><span class="s">"지우개"</span><span class="w"> </span><span class="na">android:onClick=</span><span class="s">"btclick"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;Button</span><span class="w"> </span><span class="na">android:id=</span><span class="s">"@+id/btClear"</span>
+<span class="w">            </span><span class="na">android:layout_width=</span><span class="s">"0dp"</span><span class="w"> </span><span class="na">android:layout_height=</span><span class="s">"wrap_content"</span>
+<span class="w">            </span><span class="na">android:layout_weight=</span><span class="s">"1"</span><span class="w"> </span><span class="na">android:text=</span><span class="s">"전체 지우기"</span><span class="w"> </span><span class="na">android:onClick=</span><span class="s">"btclick"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/LinearLayout&gt;</span>
+
+<span class="w">    </span><span class="nt">&lt;FrameLayout</span><span class="w"> </span><span class="na">android:id=</span><span class="s">"@+id/fl1"</span>
+<span class="w">        </span><span class="na">android:layout_width=</span><span class="s">"match_parent"</span>
+<span class="w">        </span><span class="na">android:layout_height=</span><span class="s">"0dp"</span>
+<span class="w">        </span><span class="na">android:layout_weight=</span><span class="s">"1"</span>
+<span class="w">        </span><span class="na">android:background=</span><span class="s">"#000000"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/LinearLayout&gt;</span>
+</code></pre></div></section>
+
+<section class="card page"><span class="label">Java 답안 작성 파일</span><h2>빈 MainActivity.java</h2><div class="file"><div class="file-head"><div><b>MainActivity.java</b><small>app/src/main/java/com/example/cogopaint/MainActivity.java</small></div><button type="button" class="copy" data-file="MainActivity-java">코드 복사</button></div><pre id="MainActivity-java"><code><span class="kn">package</span><span class="w"> </span><span class="nn">com.example.cogopaint</span><span class="p">;</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">android.app.Activity</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">android.os.Bundle</span><span class="p">;</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">MainActivity</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">Activity</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nd">@Override</span>
+<span class="w">    </span><span class="kd">protected</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">onCreate</span><span class="p">(</span><span class="n">Bundle</span><span class="w"> </span><span class="n">savedInstanceState</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">super</span><span class="p">.</span><span class="na">onCreate</span><span class="p">(</span><span class="n">savedInstanceState</span><span class="p">);</span>
+<span class="w">        </span><span class="n">setContentView</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="na">layout</span><span class="p">.</span><span class="na">activity_main</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div><div class="box">이 파일을 CoGo에서 수정하세요. GitHub의 이 시험지는 참고용입니다. XML의 클릭 연결·터치 기능은 답안을 작성하기 전에는 아직 동작하지 않습니다.</div></section>
+<section class="card"><span class="label">최종 점검</span><h2>실행했을 때</h2><ul class="checks"><li>누름→이동→뗌의 이벤트 구분</li><li>손가락을 움직일 때 선이 이어짐</li><li>색 전환</li><li>검정 지우개</li><li>전체 지운 후 다시 그리기</li></ul></section>
+<footer>수업 코드 문법 안에서 변형 · 정답 미포함 · 세 시험은 서로 다른 독립 프로젝트</footer>
+</main><script>
+const key='exam-60-'+document.body.dataset.exam;
+const out=document.getElementById('remaining');
+let deadline=0;
+try {deadline=Number(localStorage.getItem(key))||0;} catch(e) {}
+function tick(){const n=deadline?Math.max(0,Math.ceil((deadline-Date.now())/1000)):3600;out.textContent=String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');document.getElementById('state').textContent=deadline?(n===0?'시간 종료':'진행 중'):'시작 전';}
+document.getElementById('start').onclick=()=>{if(!deadline||deadline<Date.now()){deadline=Date.now()+3600000;try{localStorage.setItem(key,String(deadline))}catch(e){}tick()}};
+document.getElementById('reset').onclick=()=>{if(confirm('60분 타이머를 초기화할까요?')){deadline=0;try{localStorage.removeItem(key)}catch(e){}tick()}};
+setInterval(tick,1000);tick();
+document.querySelectorAll('button.copy').forEach(b=>b.onclick=async()=>{const t=document.getElementById(b.dataset.file).textContent;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}b.textContent='복사됨';setTimeout(()=>b.textContent='코드 복사',1600)});
+</script></body></html>

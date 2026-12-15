@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FFFFFF">
+
+    <TextView android:id="@+id/tvState"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="시작 전"
+        android:textSize="22sp" />
+
+    <Button android:id="@+id/btStart"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="시작 / 다시 시작"
+        android:onClick="btclick" />
+
+    <Button android:id="@+id/btSpeed"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="속도 증가"
+        android:onClick="btclick" />
+
+    <FrameLayout android:id="@+id/fl1"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="#17212B">
+        <ImageView android:id="@+id/iv1"
+            android:layout_width="80px"
+            android:layout_height="80px"
+            android:src="@drawable/ball" />
+    </FrameLayout>
+</LinearLayout>

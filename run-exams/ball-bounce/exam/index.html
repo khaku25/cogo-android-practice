@@ -1,0 +1,86 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>공 튕기기 · 속도와 재시작 | 60분 시험</title><style>
+:root{--bg:#f3f5fa;--ink:#16233a;--muted:#5c6d85;--line:#d1dbe8;--accent:#315bb9}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;line-height:1.6} main{max-width:1040px;margin:auto;padding:16px 16px 70px}
+header{background:linear-gradient(130deg,#142643,#3d3c83);color:white;padding:28px;border-radius:19px}h1{font-size:clamp(1.9rem,5vw,3.2rem);margin:.1em 0}.lead{font-size:1.05rem;color:#e8e9ff}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.meta span{border:1px solid #adb8e8;border-radius:99px;padding:4px 11px}.timer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;color:#1f3158;border-radius:12px;padding:9px 12px;width:max-content;max-width:100%}.timer output{font:750 1.45rem ui-monospace,monospace;min-width:90px}
+button{border:0;border-radius:8px;background:#365db7;color:white;font-weight:750;padding:9px 12px;cursor:pointer}button.secondary{background:#dce5f7;color:#213c70}button:focus-visible{outline:3px solid #f6bb59}
+.card{background:#fff;border:1px solid var(--line);border-radius:15px;margin:17px 0;padding:19px;box-shadow:0 4px 14px #2033510d}.label{font-size:.75rem;color:#315bb9;background:#e7efff;padding:4px 8px;border-radius:6px;font-weight:800}h2{font-size:1.34rem;margin:10px 0}p{margin:8px 0}.intro{border-left:4px solid #eda355;background:#fff7ea;padding:10px 13px;border-radius:6px}.source{color:var(--muted)} ol{padding-left:1.4em}li{margin:10px 0} .task{border-bottom:1px solid #e4e9f2;padding-bottom:9px}.pts{font-weight:800;color:var(--accent)}
+.file{margin:14px 0;border:1px solid #44526d;border-radius:12px;overflow:hidden;background:#1e2636}.file-head{background:#303d55;color:#fff;padding:9px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}.file-head small{display:block;color:#b8c6df}.file pre{padding:15px;margin:0;overflow:auto;color:#f8f8f2;font:13px/1.55 ui-monospace,"Droid Sans Mono",monospace;tab-size:4}.file .c,.file .c1{color:#9bbd9e}.file .k,.file .kd,.file .kt{color:#f09bd6}.file .nc,.file .nf{color:#79d8ff}.file .s,.file .s1,.file .s2{color:#f6cd73}.file .m,.file .mi,.file .mf{color:#bba6ff}.file .nt{color:#ff9aac}.file .na{color:#8bdaff}
+.box{background:#eaf6ef;border-left:4px solid #44a46b;padding:11px;border-radius:5px}.checks{display:grid;grid-template-columns:1fr 1fr;gap:2px 14px}.checks li{margin:3px 0} a{color:#224fb0}footer{text-align:center;color:#5a6c82;font-size:.83rem}
+@media(max-width:650px){main{padding:9px}header{padding:19px;border-radius:12px}.card{padding:15px}.checks{display:block}.file pre{font-size:11.5px}}
+@media print{@page{size:A4;margin:14mm}body{background:white}main{padding:0}header{background:#eef1ff;color:#16233a;border:1px solid #aaa;break-inside:avoid}.lead{color:#16233a}button,.timer,footer{display:none}.card{box-shadow:none;border:0;border-bottom:1px solid #aaa;break-inside:avoid;padding:0 0 5mm}.file{break-inside:avoid}.file pre{font-size:8pt;white-space:pre-wrap;overflow-wrap:anywhere}.page{break-before:page}}
+</style></head><body data-exam="ball-bounce"><main>
+<header><div>ANDROID JAVA · 60분 실기 모의시험</div><h1>공 튕기기 · 속도와 재시작</h1><p class="lead">완성된 XML과 80px 공을 이용해, 벽에 부딪히는 공을 움직이세요.</p><div class="meta"><span>제한시간 60분</span><span>100점</span><span>XML 제공</span><span>Java 답안 직접 작성</span></div><div class="timer"><span>남은 시간</span><output id="remaining">60:00</output><span id="state">시작 전</span><button id="start" type="button">시험 시작</button><button id="reset" class="secondary" type="button">초기화</button></div></header>
+<section class="card"><span class="label">작성 위치</span><h2>CoGo의 MainActivity.java</h2><p>이 저장소를 CoGo로 Clone하고 <code>app/src/main/java/com/example/cogoball/MainActivity.java</code>를 직접 수정하세요. 아래 XML은 이미 <code>app/</code>에 설치되어 있습니다. 필요하다면 XML과 Java 기본 골격을 복사할 수 있습니다.</p><p class="intro"><b>기본 Java는 정상적인 빈 골격입니다.</b> onCreate 본문에는 <code>super.onCreate(savedInstanceState);</code>와 <code>setContentView(R.layout.activity_main);</code>만 있습니다. 이 파일에 import, 필드, 리스너, 메서드, 내부 class를 직접 채우세요. 답안은 이 문제지에 없습니다.</p><p class="source">자료 범위: 강의 코드 9주차의 Handler·Thread·FrameLayout·ImageView 흐름을 변형.</p></section>
+<section class="card"><span class="label">문제 · 총 100점</span><h2>요구 동작</h2><ol><li class="task"><b>필드와 화면</b> <span class="pts">15점</span><br>공의 왼쪽 위 좌표 X/Y, X/Y 이동량, FrameLayout의 너비·높이, 시작 여부와 Handler를 MainActivity 필드로 둡니다. XML ID는 tvState, btStart, btSpeed, fl1, iv1입니다.</li><li class="task"><b>시작 / 다시 시작</b> <span class="pts">20점</span><br>btStart를 누르면 fl1 크기를 측정하고 공을 (0,0)에 놓습니다. 이동량은 X=4f, Y=6f, 상태 글자는 “진행 중”입니다. 다시 누르면 좌표·이동량을 초기값으로 되돌리되 Thread는 추가로 시작하지 않습니다.</li><li class="task"><b>속도 증가</b> <span class="pts">15점</span><br>btSpeed는 시작 후에만 작동합니다. X와 Y 이동량의 절댓값을 각각 2f 늘리고 현재 이동 방향은 유지합니다. 시작 전에 누르면 무시합니다.</li><li class="task"><b>이동 반복</b> <span class="pts">20점</span><br>onCreate에서 Thread를 한 번 시작합니다. 약 20ms마다 Handler.post(new Runnable(){...})로 UI 작업을 보냅니다. 시작 전에는 공이 움직이지 않습니다. 작업 Thread에서 View 위치를 직접 변경하지 않습니다.</li><li class="task"><b>네 벽 반사</b> <span class="pts">30점</span><br>다음 위치를 먼저 계산합니다. 공 크기 80px을 포함해 X는 0~(fl1 너비−80), Y는 0~(fl1 높이−80) 안에 둡니다. 넘으려는 축의 이동량에 −1을 곱하고, 필요하면 위치를 경계 안으로 맞춥니다. iv1.setX/setY로 표시합니다.</li></ol></section>
+<section class="card"><span class="label">헷갈리기 쉬운 조건</span><h2>반드시 확인</h2><ul><li>두 버튼은 XML의 android:onClick=&quot;btclick&quot;으로 연결됩니다. public void btclick(View v)를 직접 작성하세요.</li><li>onCreate 안에 class나 메서드를 선언하지 마세요.</li><li>비교는 if/else와 v.getId()로 하세요. 이 프로젝트의 R.id를 switch case 상수로 쓰지 않습니다.</li></ul></section>
+<section class="card page"><span class="label">제공 파일 1</span><h2>완성된 activity_main.xml</h2><div class="file"><div class="file-head"><div><b>activity_main.xml</b><small>app/src/main/res/layout/activity_main.xml</small></div><button type="button" class="copy" data-file="activity_main-xml">코드 복사</button></div><pre id="activity_main-xml"><code><span class="cp">&lt;?xml version="1.0" encoding="utf-8"?&gt;</span>
+<span class="nt">&lt;LinearLayout</span><span class="w"> </span><span class="na">xmlns:android=</span><span class="s">"http://schemas.android.com/apk/res/android"</span>
+<span class="w">    </span><span class="na">android:layout_width=</span><span class="s">"match_parent"</span>
+<span class="w">    </span><span class="na">android:layout_height=</span><span class="s">"match_parent"</span>
+<span class="w">    </span><span class="na">android:orientation=</span><span class="s">"vertical"</span>
+<span class="w">    </span><span class="na">android:background=</span><span class="s">"#FFFFFF"</span><span class="nt">&gt;</span>
+
+<span class="w">    </span><span class="nt">&lt;TextView</span><span class="w"> </span><span class="na">android:id=</span><span class="s">"@+id/tvState"</span>
+<span class="w">        </span><span class="na">android:layout_width=</span><span class="s">"match_parent"</span>
+<span class="w">        </span><span class="na">android:layout_height=</span><span class="s">"wrap_content"</span>
+<span class="w">        </span><span class="na">android:gravity=</span><span class="s">"center"</span>
+<span class="w">        </span><span class="na">android:text=</span><span class="s">"시작 전"</span>
+<span class="w">        </span><span class="na">android:textSize=</span><span class="s">"22sp"</span><span class="w"> </span><span class="nt">/&gt;</span>
+
+<span class="w">    </span><span class="nt">&lt;Button</span><span class="w"> </span><span class="na">android:id=</span><span class="s">"@+id/btStart"</span>
+<span class="w">        </span><span class="na">android:layout_width=</span><span class="s">"match_parent"</span>
+<span class="w">        </span><span class="na">android:layout_height=</span><span class="s">"wrap_content"</span>
+<span class="w">        </span><span class="na">android:text=</span><span class="s">"시작 / 다시 시작"</span>
+<span class="w">        </span><span class="na">android:onClick=</span><span class="s">"btclick"</span><span class="w"> </span><span class="nt">/&gt;</span>
+
+<span class="w">    </span><span class="nt">&lt;Button</span><span class="w"> </span><span class="na">android:id=</span><span class="s">"@+id/btSpeed"</span>
+<span class="w">        </span><span class="na">android:layout_width=</span><span class="s">"match_parent"</span>
+<span class="w">        </span><span class="na">android:layout_height=</span><span class="s">"wrap_content"</span>
+<span class="w">        </span><span class="na">android:text=</span><span class="s">"속도 증가"</span>
+<span class="w">        </span><span class="na">android:onClick=</span><span class="s">"btclick"</span><span class="w"> </span><span class="nt">/&gt;</span>
+
+<span class="w">    </span><span class="nt">&lt;FrameLayout</span><span class="w"> </span><span class="na">android:id=</span><span class="s">"@+id/fl1"</span>
+<span class="w">        </span><span class="na">android:layout_width=</span><span class="s">"match_parent"</span>
+<span class="w">        </span><span class="na">android:layout_height=</span><span class="s">"0dp"</span>
+<span class="w">        </span><span class="na">android:layout_weight=</span><span class="s">"1"</span>
+<span class="w">        </span><span class="na">android:background=</span><span class="s">"#17212B"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;ImageView</span><span class="w"> </span><span class="na">android:id=</span><span class="s">"@+id/iv1"</span>
+<span class="w">            </span><span class="na">android:layout_width=</span><span class="s">"80px"</span>
+<span class="w">            </span><span class="na">android:layout_height=</span><span class="s">"80px"</span>
+<span class="w">            </span><span class="na">android:src=</span><span class="s">"@drawable/ball"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/FrameLayout&gt;</span>
+<span class="nt">&lt;/LinearLayout&gt;</span>
+</code></pre></div></section>
+<section class="card"><span class="label">제공 파일 2</span><h2>공 그림 XML</h2><div class="file"><div class="file-head"><div><b>ball.xml</b><small>app/src/main/res/drawable/ball.xml</small></div><button type="button" class="copy" data-file="ball-xml">코드 복사</button></div><pre id="ball-xml"><code><span class="cp">&lt;?xml version="1.0" encoding="utf-8"?&gt;</span>
+<span class="nt">&lt;shape</span><span class="w"> </span><span class="na">xmlns:android=</span><span class="s">"http://schemas.android.com/apk/res/android"</span>
+<span class="w">    </span><span class="na">android:shape=</span><span class="s">"oval"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;solid</span><span class="w"> </span><span class="na">android:color=</span><span class="s">"#FFB72B"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/shape&gt;</span>
+</code></pre></div></section>
+<section class="card page"><span class="label">Java 답안 작성 파일</span><h2>빈 MainActivity.java</h2><div class="file"><div class="file-head"><div><b>MainActivity.java</b><small>app/src/main/java/com/example/cogoball/MainActivity.java</small></div><button type="button" class="copy" data-file="MainActivity-java">코드 복사</button></div><pre id="MainActivity-java"><code><span class="kn">package</span><span class="w"> </span><span class="nn">com.example.cogoball</span><span class="p">;</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">android.app.Activity</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">android.os.Bundle</span><span class="p">;</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">MainActivity</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">Activity</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nd">@Override</span>
+<span class="w">    </span><span class="kd">protected</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">onCreate</span><span class="p">(</span><span class="n">Bundle</span><span class="w"> </span><span class="n">savedInstanceState</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">super</span><span class="p">.</span><span class="na">onCreate</span><span class="p">(</span><span class="n">savedInstanceState</span><span class="p">);</span>
+<span class="w">        </span><span class="n">setContentView</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="na">layout</span><span class="p">.</span><span class="na">activity_main</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div><div class="box">이 파일을 CoGo에서 수정하세요. GitHub의 이 시험지는 참고용입니다. XML의 클릭 연결·터치 기능은 답안을 작성하기 전에는 아직 동작하지 않습니다.</div></section>
+<section class="card"><span class="label">최종 점검</span><h2>실행했을 때</h2><ul class="checks"><li>시작 전 정지</li><li>시작 버튼을 다시 눌러도 Thread가 늘지 않음</li><li>네 벽에서 반사</li><li>증속 전후 방향 유지</li><li>공 전체가 프레임 안에 있음</li></ul></section>
+<footer>수업 코드 문법 안에서 변형 · 정답 미포함 · 세 시험은 서로 다른 독립 프로젝트</footer>
+</main><script>
+const key='exam-60-'+document.body.dataset.exam;
+const out=document.getElementById('remaining');
+let deadline=0;
+try {deadline=Number(localStorage.getItem(key))||0;} catch(e) {}
+function tick(){const n=deadline?Math.max(0,Math.ceil((deadline-Date.now())/1000)):3600;out.textContent=String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');document.getElementById('state').textContent=deadline?(n===0?'시간 종료':'진행 중'):'시작 전';}
+document.getElementById('start').onclick=()=>{if(!deadline||deadline<Date.now()){deadline=Date.now()+3600000;try{localStorage.setItem(key,String(deadline))}catch(e){}tick()}};
+document.getElementById('reset').onclick=()=>{if(confirm('60분 타이머를 초기화할까요?')){deadline=0;try{localStorage.removeItem(key)}catch(e){}tick()}};
+setInterval(tick,1000);tick();
+document.querySelectorAll('button.copy').forEach(b=>b.onclick=async()=>{const t=document.getElementById(b.dataset.file).textContent;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}b.textContent='복사됨';setTimeout(()=>b.textContent='코드 복사',1600)});
+</script></body></html>
