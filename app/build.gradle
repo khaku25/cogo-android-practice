@@ -5,7 +5,7 @@ android {
     namespace 'com.example.cogopractice'
     compileSdk 36
     defaultConfig {
-        applicationId 'com.example.cogopractice'
+        applicationId 'com.example.cogopractice.week11'
         minSdk 23
         targetSdk 34
         versionCode 1
