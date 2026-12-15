@@ -1,0 +1,379 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>앱프로그래밍 | 기능별 복붙 코드 틀</title><style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f1f5fa;color:#172339;font:16px/1.58 system-ui,sans-serif}main{max-width:880px;margin:auto;padding:16px}
+.hero,section{background:white;border:1px solid #d6e2f0;border-radius:15px;margin-bottom:16px;padding:clamp(15px,4vw,28px);min-width:0}
+h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(23px,5vw,38px);line-height:1.25}h2{font-size:clamp(20px,4vw,28px)}h3{font-size:17px}
+nav,.flow,.map{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+nav a{border:1px solid #b9cff2;padding:5px 9px;color:#163978;background:#edf4ff;border-radius:8px;text-decoration:none}
+.flow span,.map span{background:#1967bd;color:white;padding:5px 9px;border-radius:8px;font-weight:600;font-size:14px}
+.flow span:nth-of-type(even){background:#6c389e}.flow b{align-self:center;color:#314664}
+.map span:nth-child(2),.map span:nth-child(5){background:#6c389e}.map span:nth-child(4),.map span:nth-child(6){background:#1c7054}
+.box{background:#101b2d;color:#f6f8ff;border-radius:10px;margin:10px 0 14px;overflow:hidden}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 12px;background:#20304a;font-size:14px}
+button{cursor:pointer;flex-shrink:0;color:#143563;background:#e7f0ff;border:0;border-radius:6px;padding:7px 11px;font-weight:700}
+pre{margin:0;padding:12px;white-space:pre;overflow:auto;tab-size:4;color:#e3efff;font:13px/1.55 ui-monospace,monospace}a:focus-visible,button:focus-visible,pre:focus-visible{outline:3px solid #d99712;outline-offset:-3px}
+.note{color:#344865}code{font-family:ui-monospace,monospace}#status{display:block;color:#145e4e}
+</style><main>
+<div class="hero"><h1>앱프로그래밍<br>기능별 복붙 코드 틀</h1><p>먼저 블록으로 동작 순서를 보고, 아래에서 번호가 같은 자리에 코드만 붙여.</p>
+<div class="map"><span>① import</span><span>② 전역변수</span><span>③ onCreate 안</span><span>④ 보조 함수</span><span>⑤ 리스너·View 클래스</span><span>⑥ XML</span></div>
+<nav aria-label="기능 목록"><a href="#base">기본 틀</a><a href="#f0">1. 클릭</a><a href="#f1">2. XML로 클릭 연결</a><a href="#f2">3. 숫자판</a><a href="#f3">4. 1 to 50 메모리게임</a><a href="#f4">5. Canvas</a><a href="#f5">6. 애니메이션</a><a href="#f6">7. 입력</a><a href="#f7">8. 타이머</a><a href="#assembled">완성 예제</a></nav>
+</div>
+<section id="base"><h2>00. 기본 틀부터 잡기</h2><p>여기서 ‘main 자리’는 <strong>onCreate()</strong>야. Android가 화면을 만들 때 호출해. <code>main()</code>을 따로 만들지 않아.</p>
+<p><strong>②</strong>는 클래스 중괄호 안, onCreate 밖. <strong>③</strong>은 setContentView 다음. <strong>④·⑤</strong>는 onCreate의 닫는 중괄호 다음, MainActivity의 마지막 중괄호 앞.</p>
+<p class="note">번호 주석은 붙여넣는 자리 표시야. [빈칸]은 시험 조건에 맞게 바꿔 보는 값이고, 기본값을 그대로 써도 돼. 같은 import와 전역변수는 한 번만. 기존 XML을 쓸 때는 Java의 <code>R.id.</code> 이름과 맞춰.</p>
+<div class="box"><header><span>MainActivity.java 기본 자리</span><button type="button" data-copy="code1" aria-label="MainActivity.java 기본 자리 코드 복사">복사</button></header><pre tabindex="0" id="code1"><code>package com.example.myapplication; // 프로젝트의 기존 package 줄로 교체
+
+import androidx.appcompat.app.AppCompatActivity;
+import android.os.Bundle;
+// ① 여기에 필요한 import를 추가
+
+public class MainActivity extends AppCompatActivity {
+
+    // ② 전역변수: onCreate와 리스너가 함께 쓰는 값
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        // ③ onCreate: 뷰 연결 → 화면 생성 → 이벤트 등록
+    }
+
+    // ④ 보조 함수: 여러 곳에서 불러 쓸 동작
+
+    // ⑤ 리스너·커스텀 View 클래스: MainActivity 안, onCreate 밖
+}</code></pre></div><div class="box"><header><span>⑥ activity_main.xml 기본 화면</span><button type="button" data-copy="code2" aria-label="⑥ activity_main.xml 기본 화면 코드 복사">복사</button></header><pre tabindex="0" id="code2"><code>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"&gt;
+&lt;LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"&gt;
+
+    &lt;TextView
+        android:id="@+id/tvStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="준비" /&gt;
+
+    &lt;Button
+        android:id="@+id/btnStart"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="시작" /&gt;
+
+    &lt;TableLayout
+        android:id="@+id/tlBoard"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content" /&gt;
+
+    &lt;Button
+        android:id="@+id/bt1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="클릭 연습" /&gt;
+
+    &lt;Button
+        android:id="@+id/bt2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="공 만들기" /&gt;
+
+    &lt;FrameLayout
+        android:id="@+id/Fr"
+        android:layout_width="match_parent"
+        android:layout_height="120dp" /&gt;
+&lt;/LinearLayout&gt;
+&lt;/ScrollView&gt;</code></pre></div>
+</section>
+<section id="f0"><h2>01. 클릭 / 롱클릭 / 터치</h2><div class="flow"><span>앱 실행</span><b>→</b><span>버튼과 상태창 연결</span><b>→</b><span>이벤트 등록</span><b>→</b><span>클릭 종류에 따라 글자 바꾸기</span></div><p>짧게·길게 누르는 버튼은 bt1, 터치 좌표를 읽는 영역은 Fr. 터치가 시작된 뷰 기준 좌표야. 롱클릭에서 true를 반환하면 그 입력을 처리했다는 뜻이야.</p><div class="box"><header><span>① import</span><button type="button" data-copy="code3" aria-label="① import 코드 복사">복사</button></header><pre tabindex="0" id="code3"><code>import android.view.View;
+import android.widget.Button;
+import android.widget.FrameLayout;
+import android.widget.TextView;</code></pre></div><div class="box"><header><span>② 전역변수</span><button type="button" data-copy="code4" aria-label="② 전역변수 코드 복사">복사</button></header><pre tabindex="0" id="code4"><code>TextView tvStatus;</code></pre></div><div class="box"><header><span>③ onCreate 안</span><button type="button" data-copy="code5" aria-label="③ onCreate 안 코드 복사">복사</button></header><pre tabindex="0" id="code5"><code>tvStatus = findViewById(R.id.tvStatus); // 타입을 또 쓰면 전역변수가 가려짐
+Button bt1 = findViewById(R.id.bt1);
+FrameLayout Fr = findViewById(R.id.Fr);
+
+bt1.setOnClickListener(new ClickAction("짧게 누름"));
+bt1.setOnLongClickListener(new View.OnLongClickListener() {
+    @Override
+    public boolean onLongClick(View v) {
+        tvStatus.setText("길게 누름");
+        return true;
+    }
+});
+Fr.setOnTouchListener(new View.OnTouchListener() {
+    @Override
+    public boolean onTouch(View v, android.view.MotionEvent ev) {
+        if (ev.getAction() == android.view.MotionEvent.ACTION_DOWN) {
+            tvStatus.setText((int) ev.getX() + ", " + (int) ev.getY());
+        }
+        return true;
+    }
+});</code></pre></div><div class="box"><header><span>⑤ MainActivity 안 / onCreate 밖</span><button type="button" data-copy="code6" aria-label="⑤ MainActivity 안 / onCreate 밖 코드 복사">복사</button></header><pre tabindex="0" id="code6"><code>class ClickAction implements View.OnClickListener {
+    String message;
+
+    ClickAction(String message) {
+        this.message = message; // 버튼마다 넘겨주는 값
+    }
+
+    @Override
+    public void onClick(View v) {
+        tvStatus.setText(message); // [빈칸] 여기서 버튼 동작 교체
+    }
+}</code></pre></div></section><section id="f1"><h2>02. XML로 클릭 연결</h2><div class="flow"><span>XML 버튼에서 함수 이름 지정</span><b>→</b><span>누르면 Java 함수 호출</span></div><p>같은 버튼에 위의 setOnClickListener를 또 붙이지 마. 함수명·public·void·View 인수까지 맞춰.</p><div class="box"><header><span>⑥ XML / bt1 태그 안</span><button type="button" data-copy="code7" aria-label="⑥ XML / bt1 태그 안 코드 복사">복사</button></header><pre tabindex="0" id="code7"><code>android:onClick="showMessage"</code></pre></div><div class="box"><header><span>① import</span><button type="button" data-copy="code8" aria-label="① import 코드 복사">복사</button></header><pre tabindex="0" id="code8"><code>import android.view.View;
+import android.widget.TextView;</code></pre></div><div class="box"><header><span>④ MainActivity 안 / onCreate 밖</span><button type="button" data-copy="code9" aria-label="④ MainActivity 안 / onCreate 밖 코드 복사">복사</button></header><pre tabindex="0" id="code9"><code>public void showMessage(View v) {
+    TextView status = findViewById(R.id.tvStatus);
+    status.setText("XML 클릭"); // [빈칸] 출력 문구 변경
+}</code></pre></div></section><section id="f2"><h2>03. 숫자판 / 중복 없는 랜덤</h2><div class="flow"><span>1~25 섞기</span><b>→</b><span>6행×5열 반복</span><b>→</b><span>칸에 숫자/빈칸 배치</span><b>→</b><span>행을 표에 넣기</span></div><p>6×5 중 정확히 25칸에 1~25를 넣어. st와 save는 둘 다 30칸이라 같은 인덱스로 찾을 수 있어. 숫자는 String으로 따로 저장해서 화면을 '?'로 바꿔도 원래 값이 보존돼.</p><div class="box"><header><span>① import</span><button type="button" data-copy="code10" aria-label="① import 코드 복사">복사</button></header><pre tabindex="0" id="code10"><code>import android.view.Gravity;
+import android.widget.TableLayout;
+import android.widget.TableRow;
+import android.widget.TextView;
+import java.util.ArrayList;</code></pre></div><div class="box"><header><span>② 전역변수</span><button type="button" data-copy="code11" aria-label="② 전역변수 코드 복사">복사</button></header><pre tabindex="0" id="code11"><code>ArrayList&lt;TextView&gt; st = new ArrayList&lt;TextView&gt;();
+ArrayList&lt;String&gt; save = new ArrayList&lt;String&gt;();</code></pre></div><div class="box"><header><span>③ onCreate 안</span><button type="button" data-copy="code12" aria-label="③ onCreate 안 코드 복사">복사</button></header><pre tabindex="0" id="code12"><code>TableLayout tlBoard = findViewById(R.id.tlBoard);
+ArrayList&lt;Integer&gt; positions = randomOrder(30); // 1~30, 중복 없음
+String[] board = new String[30];
+for (int i = 0; i &lt; 30; i++) board[i] = "-";
+for (int n = 1; n &lt;= 25; n++) board[positions.get(n - 1) - 1] = "" + n;
+
+for (int row = 0; row &lt; 6; row++) {
+    TableRow tr = new TableRow(this);
+    for (int col = 0; col &lt; 5; col++) {
+        int index = row * 5 + col; // 칸 위치. 표시 숫자와 다름.
+        TextView cell = new TextView(this);
+        cell.setGravity(Gravity.CENTER); // 글자를 칸 안에서 가운데 정렬
+        cell.setText(board[index]);
+        save.add(board[index]);
+        st.add(cell);
+        tr.addView(cell, 100, 100);
+    }
+    tlBoard.addView(tr);
+}</code></pre></div><div class="box"><header><span>④ MainActivity 안 / onCreate 밖</span><button type="button" data-copy="code13" aria-label="④ MainActivity 안 / onCreate 밖 코드 복사">복사</button></header><pre tabindex="0" id="code13"><code>ArrayList&lt;Integer&gt; randomOrder(int count) {
+    ArrayList&lt;Integer&gt; picked = new ArrayList&lt;Integer&gt;();
+    while (picked.size() &lt; count) {
+        int n = (int) (Math.random() * count) + 1;
+        if (picked.indexOf(n) == -1) picked.add(n);
+    }
+    return picked;
+}</code></pre></div></section><section id="f3"><h2>04. 1 to 50 메모리게임 / 버튼·정답 판정</h2><div class="flow"><span>숫자판 생성</span><b>→</b><span>시작: 숫자만 ?</span><b>→</b><span>정답 1~25: 같은 칸에 +25</span><b>→</b><span>26~50: 칸 비우기</span><b>→</b><span>완료</span></div><p>바로 위 숫자판 블록부터 붙여. View ID를 숫자로 쓰지 않고, 누른 칸의 인덱스로 save를 확인해. 틀린 칸과 빈칸은 바뀌지 않아. 타이머 없이 연습하는 버전.</p><div class="box"><header><span>① 추가 import</span><button type="button" data-copy="code14" aria-label="① 추가 import 코드 복사">복사</button></header><pre tabindex="0" id="code14"><code>import android.view.View;
+import android.widget.Button;</code></pre></div><div class="box"><header><span>② 추가 전역변수</span><button type="button" data-copy="code15" aria-label="② 추가 전역변수 코드 복사">복사</button></header><pre tabindex="0" id="code15"><code>int next = 1;
+boolean playing = false;</code></pre></div><div class="box"><header><span>③ onCreate 안 / 숫자판 만든 직후</span><button type="button" data-copy="code16" aria-label="③ onCreate 안 / 숫자판 만든 직후 코드 복사">복사</button></header><pre tabindex="0" id="code16"><code>TextView status = findViewById(R.id.tvStatus);
+Button btnStart = findViewById(R.id.btnStart);
+btnStart.setOnClickListener(new StartGame(status));
+NumberClick click = new NumberClick(status);
+for (int i = 0; i &lt; st.size(); i++) {
+    st.get(i).setOnClickListener(click);
+}</code></pre></div><div class="box"><header><span>⑤ MainActivity 안 / onCreate 밖</span><button type="button" data-copy="code17" aria-label="⑤ MainActivity 안 / onCreate 밖 코드 복사">복사</button></header><pre tabindex="0" id="code17"><code>class StartGame implements View.OnClickListener {
+    TextView status;
+    StartGame(TextView status) { this.status = status; }
+
+    @Override
+    public void onClick(View v) {
+        if (playing || next &gt; 50) return; // 한 판용. 재시작은 별도 규칙.
+        playing = true;
+        for (int i = 0; i &lt; st.size(); i++) {
+            if (!save.get(i).equals("-")) st.get(i).setText("?");
+        }
+        status.setText("다음: 1");
+    }
+}
+
+class NumberClick implements View.OnClickListener {
+    TextView status;
+    NumberClick(TextView status) { this.status = status; }
+
+    @Override
+    public void onClick(View v) {
+        if (!playing) return;
+        int index = st.indexOf(v);
+        if (index == -1 || !save.get(index).equals("" + next)) return;
+
+        String value = next &lt;= 25 ? "" + (next + 25) : "-";
+        save.set(index, value);           // 정답 판정용 데이터
+        st.get(index).setText(value.equals("-") ? "" : value); // 화면
+        next++;
+        if (next == 51) {
+            playing = false;
+            status.setText("완료");
+        } else {
+            status.setText("다음: " + next);
+        }
+    }
+}</code></pre></div></section><section id="f4"><h2>05. Canvas / 버튼으로 공 그리기</h2><div class="flow"><span>Fr 연결</span><b>→</b><span>버튼 등록</span><b>→</b><span>공 View 생성</span><b>→</b><span>Fr에 추가</span><b>→</b><span>onDraw에서 원 그리기</span></div><p>위 클릭 블록과 함께 쓸 때는 버튼 ID가 겹치지 않게 해. 예시에서는 bt2를 써. drawCircle의 좌표는 공 View 안 기준, setX/setY는 Fr 안에서의 배치야.</p><div class="box"><header><span>① import</span><button type="button" data-copy="code18" aria-label="① import 코드 복사">복사</button></header><pre tabindex="0" id="code18"><code>import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.view.View;
+import android.widget.Button;
+import android.widget.FrameLayout;</code></pre></div><div class="box"><header><span>② 전역변수</span><button type="button" data-copy="code19" aria-label="② 전역변수 코드 복사">복사</button></header><pre tabindex="0" id="code19"><code>FrameLayout ballArea;</code></pre></div><div class="box"><header><span>③ onCreate 안</span><button type="button" data-copy="code20" aria-label="③ onCreate 안 코드 복사">복사</button></header><pre tabindex="0" id="code20"><code>ballArea = findViewById(R.id.Fr); // null인 채 addView하면 앱이 꺼짐
+Button bt2 = findViewById(R.id.bt2);
+bt2.setOnClickListener(new AddBall());</code></pre></div><div class="box"><header><span>⑤ MainActivity 안 / onCreate 밖</span><button type="button" data-copy="code21" aria-label="⑤ MainActivity 안 / onCreate 밖 코드 복사">복사</button></header><pre tabindex="0" id="code21"><code>class AddBall implements View.OnClickListener {
+    @Override
+    public void onClick(View v) {
+        Ball ball = new Ball(MainActivity.this);
+        ballArea.addView(ball, 100, 100);
+        ball.setX(20f); // [빈칸] Fr 안의 x
+        ball.setY(20f); // [빈칸] Fr 안의 y
+    }
+}
+
+class Ball extends View {
+    Paint paint = new Paint();
+    Ball(Context context) { super(context); }
+
+    @Override
+    protected void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        paint.setColor(Color.RED);
+        canvas.drawCircle(50, 50, 30, paint); // 중심 x, 중심 y, 반지름
+    }
+}</code></pre></div></section><section id="f5"><h2>06. 애니메이션 / 이동·회전·투명</h2><div class="flow"><span>움직일 View 선택</span><b>→</b><span>어떤 효과인지 지정</span><b>→</b><span>시간 지정</span><b>→</b><span>startAnimation</span></div><p>세 효과 중 필요한 것만 골라. 이 블록은 Java 안에서 실행하고 target에는 이미 화면에 붙인 View를 넣어. 이동 애니메이션은 보이는 효과라 실제 좌표 변경은 setX/setY로 구분해.</p><div class="box"><header><span>① import</span><button type="button" data-copy="code22" aria-label="① import 코드 복사">복사</button></header><pre tabindex="0" id="code22"><code>import android.view.animation.Animation;
+import android.view.animation.TranslateAnimation;
+import android.view.animation.RotateAnimation;
+import android.view.animation.AlphaAnimation;</code></pre></div><div class="box"><header><span>⑤ AddBall.onClick 안 / addView 다음 (세 줄 중 하나 선택)</span><button type="button" data-copy="code23" aria-label="⑤ AddBall.onClick 안 / addView 다음 (세 줄 중 하나 선택) 코드 복사">복사</button></header><pre tabindex="0" id="code23"><code>Animation effect = new TranslateAnimation(0, 100, 0, 0);
+// 회전 대신: Animation effect = new RotateAnimation(0, 360, 50, 50);
+// 투명 대신: Animation effect = new AlphaAnimation(1f, 0f);
+effect.setDuration(800); // [빈칸] 밀리초
+ball.startAnimation(effect);</code></pre></div></section><section id="f6"><h2>07. 입력 / 좌표 받아서 사용</h2><div class="flow"><span>EditText 찾기</span><b>→</b><span>문자열 읽기</span><b>→</b><span>빈칸 확인</span><b>→</b><span>정수로 변환</span><b>→</b><span>공 위치 지정</span></div><p>숫자만 받는 XML과 함께 사용해. 이 예시의 4자리 제한은 연습용이야. 기존 AddBall의 onClick에 붙일 때 공 생성보다 먼저 검사해.</p><div class="box"><header><span>① import</span><button type="button" data-copy="code24" aria-label="① import 코드 복사">복사</button></header><pre tabindex="0" id="code24"><code>import android.widget.EditText;</code></pre></div><div class="box"><header><span>⑤ AddBall.onClick 안 / 공 생성 앞</span><button type="button" data-copy="code25" aria-label="⑤ AddBall.onClick 안 / 공 생성 앞 코드 복사">복사</button></header><pre tabindex="0" id="code25"><code>EditText inputX = findViewById(R.id.C_X);
+EditText inputY = findViewById(R.id.C_Y);
+String sx = inputX.getText().toString();
+String sy = inputY.getText().toString();
+if (!sx.matches("[0-9]{1,4}") || !sy.matches("[0-9]{1,4}")) return;
+int x = Integer.parseInt(sx);
+int y = Integer.parseInt(sy);</code></pre></div><div class="box"><header><span>⑤ 같은 onClick 안 / 기존 setX·setY 두 줄 교체</span><button type="button" data-copy="code26" aria-label="⑤ 같은 onClick 안 / 기존 setX·setY 두 줄 교체 코드 복사">복사</button></header><pre tabindex="0" id="code26"><code>ball.setX(x);
+ball.setY(y);</code></pre></div><div class="box"><header><span>⑥ XML / 버튼 옆 EditText 예시 (Y는 id를 C_Y로)</span><button type="button" data-copy="code27" aria-label="⑥ XML / 버튼 옆 EditText 예시 (Y는 id를 C_Y로) 코드 복사">복사</button></header><pre tabindex="0" id="code27"><code>&lt;EditText
+    android:id="@+id/C_X"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:inputType="number"
+    android:maxLength="4"
+    android:hint="X" /&gt;</code></pre></div></section><section id="f7"><h2>08. 타이머 / 5초 뒤 한 번 (별도)</h2><div class="flow"><span>버튼 클릭</span><b>→</b><span>5초 예약</span><b>→</b><span>한 번만 실행</span></div><p>메모리게임 기본형에는 넣지 않아. 5초 동안 숫자를 보여준 뒤 가리고 싶을 때, 이미 연결된 시작 버튼의 클릭 처리 안에서 쓰는 별도 블록이야. 연속 클릭을 막으려면 예약 전에 버튼을 비활성화해.</p><div class="box"><header><span>① import</span><button type="button" data-copy="code28" aria-label="① import 코드 복사">복사</button></header><pre tabindex="0" id="code28"><code>import android.os.Handler;
+import android.os.Looper;</code></pre></div><div class="box"><header><span>② 전역변수</span><button type="button" data-copy="code29" aria-label="② 전역변수 코드 복사">복사</button></header><pre tabindex="0" id="code29"><code>Handler handle = new Handler(Looper.getMainLooper());</code></pre></div><div class="box"><header><span>⑤ 시작 버튼 onClick 안 / 기존 즉시 가리기 반복문 대체</span><button type="button" data-copy="code30" aria-label="⑤ 시작 버튼 onClick 안 / 기존 즉시 가리기 반복문 대체 코드 복사">복사</button></header><pre tabindex="0" id="code30"><code>v.setEnabled(false);
+handle.postDelayed(new Runnable() {
+    @Override
+    public void run() {
+        for (int i = 0; i &lt; st.size(); i++) {
+            if (!save.get(i).equals("-")) st.get(i).setText("?");
+        }
+        playing = true; // 기존 onClick의 playing = true는 여기로 옮김
+        status.setText("다음: 1"); // 기존 즉시 출력도 여기로 옮김
+    }
+}, 5000); // [빈칸] 5초 = 5000ms</code></pre></div></section>
+<section id="assembled"><h2>완성 예제: 1 to 50</h2><p>03 숫자판 + 04 정답 판정을 기본 틀에 끼운 결과야. XML은 00의 것을 쓰고 기존 package 이름을 유지해. 타이머는 빠져 있어.</p>
+<div class="box"><header><span>MainActivity.java 통째로 복사</span><button type="button" data-copy="code31" aria-label="MainActivity.java 통째로 복사 코드 복사">복사</button></header><pre tabindex="0" id="code31"><code>package com.example.myapplication; // 기존 Java 파일의 package와 같게
+
+import androidx.appcompat.app.AppCompatActivity;
+import android.os.Bundle;
+import android.view.Gravity;
+import android.widget.TableLayout;
+import android.widget.TableRow;
+import android.widget.TextView;
+import java.util.ArrayList;
+
+import android.view.View;
+import android.widget.Button;
+
+public class MainActivity extends AppCompatActivity {
+
+    ArrayList&lt;TextView&gt; st = new ArrayList&lt;TextView&gt;();
+    ArrayList&lt;String&gt; save = new ArrayList&lt;String&gt;();
+
+    int next = 1;
+    boolean playing = false;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        TableLayout tlBoard = findViewById(R.id.tlBoard);
+        ArrayList&lt;Integer&gt; positions = randomOrder(30); // 1~30, 중복 없음
+        String[] board = new String[30];
+        for (int i = 0; i &lt; 30; i++) board[i] = "-";
+        for (int n = 1; n &lt;= 25; n++) board[positions.get(n - 1) - 1] = "" + n;
+
+        for (int row = 0; row &lt; 6; row++) {
+            TableRow tr = new TableRow(this);
+            for (int col = 0; col &lt; 5; col++) {
+                int index = row * 5 + col; // 칸 위치. 표시 숫자와 다름.
+                TextView cell = new TextView(this);
+                cell.setGravity(Gravity.CENTER); // 글자를 칸 안에서 가운데 정렬
+                cell.setText(board[index]);
+                save.add(board[index]);
+                st.add(cell);
+                tr.addView(cell, 100, 100);
+            }
+            tlBoard.addView(tr);
+        }
+
+        TextView status = findViewById(R.id.tvStatus);
+        Button btnStart = findViewById(R.id.btnStart);
+        btnStart.setOnClickListener(new StartGame(status));
+        NumberClick click = new NumberClick(status);
+        for (int i = 0; i &lt; st.size(); i++) {
+            st.get(i).setOnClickListener(click);
+        }
+    }
+
+    ArrayList&lt;Integer&gt; randomOrder(int count) {
+        ArrayList&lt;Integer&gt; picked = new ArrayList&lt;Integer&gt;();
+        while (picked.size() &lt; count) {
+            int n = (int) (Math.random() * count) + 1;
+            if (picked.indexOf(n) == -1) picked.add(n);
+        }
+        return picked;
+    }
+
+    class StartGame implements View.OnClickListener {
+        TextView status;
+        StartGame(TextView status) { this.status = status; }
+
+        @Override
+        public void onClick(View v) {
+            if (playing || next &gt; 50) return; // 한 판용. 재시작은 별도 규칙.
+            playing = true;
+            for (int i = 0; i &lt; st.size(); i++) {
+                if (!save.get(i).equals("-")) st.get(i).setText("?");
+            }
+            status.setText("다음: 1");
+        }
+    }
+
+    class NumberClick implements View.OnClickListener {
+        TextView status;
+        NumberClick(TextView status) { this.status = status; }
+
+        @Override
+        public void onClick(View v) {
+            if (!playing) return;
+            int index = st.indexOf(v);
+            if (index == -1 || !save.get(index).equals("" + next)) return;
+
+            String value = next &lt;= 25 ? "" + (next + 25) : "-";
+            save.set(index, value);           // 정답 판정용 데이터
+            st.get(index).setText(value.equals("-") ? "" : value); // 화면
+            next++;
+            if (next == 51) {
+                playing = false;
+                status.setText("완료");
+            } else {
+                status.setText("다음: " + next);
+            }
+        }
+    }
+}</code></pre></div>
+</section><output id="status" aria-live="polite"></output></main><script>document.addEventListener('click',async e=>{
+ const b=e.target.closest('button[data-copy]'); if(!b)return;
+ const p=document.getElementById(b.dataset.copy), value=p.textContent;
+ let ok=false;
+ try { if(navigator.clipboard){await navigator.clipboard.writeText(value);ok=true;} } catch {}
+ if(!ok){
+  const t=document.createElement('textarea');t.value=value;t.style.cssText='position:fixed;left:-9999px';document.body.append(t);t.select();
+  try {ok=document.execCommand('copy');}catch{} t.remove();
+ }
+ if(!ok){const sel=window.getSelection(), range=document.createRange(); range.selectNodeContents(p);sel.removeAllRanges();sel.addRange(range);}
+ b.textContent=ok?'복사됨':'선택됨';
+ document.getElementById('status').textContent=ok?'복사했어.':'코드를 선택했어. 기기의 복사 메뉴를 사용해.';
+ setTimeout(()=>{b.textContent='복사';},1800);
+});</script></html>
