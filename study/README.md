@@ -2,6 +2,12 @@
 
 CoGo에서 `https://github.com/khaku25/cogo-android-practice.git`을 Clone하거나, 이미 가져왔다면 `main`을 Pull합니다. `app/`은 기존 숫자판 연습 앱입니다. `study/`는 예제 보관 폴더이므로 빌드에 합치지 않습니다. 선택한 예제의 Java·XML만 한 쌍으로 연습 프로젝트에 옮깁니다.
 
+## 처음 열었을 때
+
+1. **[기능별 복붙 코드 틀](code-blocks.html)**: GitHub의 다운로드 버튼 또는 [Raw 파일](https://raw.githubusercontent.com/khaku25/cogo-android-practice/main/study/code-blocks.html)로 저장한 뒤 브라우저에서 엽니다. GitHub 파일 미리보기에서는 복사 버튼이 실행되지 않습니다. 저장 후에는 오프라인에서도 열 수 있습니다.
+2. **[주차별 빈칸 → 답안 워크북](WORKBOOK.md)**: 9~15주차별 블록 흐름, 실수 포인트, 1→50 변형을 연습합니다. 16주차는 원본 미확인입니다.
+3. **원본 Java·XML**: 아래 주차 링크에서 하나씩 엽니다. 코드 틀의 ②는 전역변수, ③은 `onCreate` 안, ④·⑤는 `onCreate` 밖, ⑥은 XML입니다.
+
 | 주차 | 확인 자료 |
 |---|---|
 | 09 | ARGB 색상 |
