@@ -2,6 +2,8 @@
 
 CoGo에서 `https://github.com/khaku25/cogo-android-practice.git`을 Clone하거나, 이미 가져왔다면 `main`을 Pull합니다. `app/`은 기존 숫자판 연습 앱입니다. `study/`는 예제 보관 폴더이므로 빌드에 합치지 않습니다. 선택한 예제의 Java·XML만 한 쌍으로 연습 프로젝트에 옮깁니다.
 
+**9주차를 실행하려면 [`run/week-09` 브랜치](https://github.com/khaku25/cogo-android-practice/tree/run/week-09)로 전환하세요.** `main`의 Build는 1 to 12만 실행합니다.
+
 ## 처음 열었을 때
 
 1. **[기능별 복붙 코드 틀](code-blocks.html)**: GitHub의 다운로드 버튼 또는 [Raw 파일](https://raw.githubusercontent.com/khaku25/cogo-android-practice/main/study/code-blocks.html)로 저장한 뒤 브라우저에서 엽니다. GitHub 파일 미리보기에서는 복사 버튼이 실행되지 않습니다. 저장 후에는 오프라인에서도 열 수 있습니다.
@@ -16,7 +18,7 @@ CoGo에서 `https://github.com/khaku25/cogo-android-practice.git`을 Clone하거
 | 12 | 프레임 애니메이션, 이동·회전 |
 | 13 | 화면에 원·별 추가, Handler/Thread |
 | 14 | 사용자 메모리게임 Java·XML, ArrayList 복수 공 보강 |
-| 15 | 기존 코드 문서 기준 Intent, ScrollView, ListView와 추가 연습 |
+| 15 | 이전 코드 문서의 Intent·ScrollView·ListView 보충 예제. 별도로 확인한 15주차 강의의 메모리게임(배열 위치·표시 숫자·랜덤 열 구분)은 이 행의 원본과 별개 |
 | 16 | 원본 미확인 |
 
 Java·XML 원본 42개와 테마 코드 조각 1개. 각 폴더에서 필요한 파일을 사용. Drawables, 추가 Activity 등록, 라이브러리가 필요한 예제가 들어 있으므로 자료 전체를 개별 실행 검증한 것으로 보지 않는다. 한 예제의 MainActivity에 맞는 XML을 같이 가져간다.
